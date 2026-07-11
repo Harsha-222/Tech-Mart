@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Resource Definitions//EN" "https://raw.githubusercontent.com/payara/Payara-Community-Documentation/master/docs/modules/ROOT/pages/schemas/glassfish-resources_3_1.dtd">
+<resources>
+    <jdbc-connection-pool name="TechMartPool"
+                          res-type="javax.sql.ConnectionPoolDataSource"
+                          datasource-classname="com.mysql.cj.jdbc.MysqlConnectionPoolDataSource">
+        <property name="User" value="root"/>
+        <property name="Password" value="Sparrider@99"/> <property name="Url" value="jdbc:mysql://localhost:3306/techmart_db?useSSL=false&amp;allowPublicKeyRetrieval=true"/>
+        <property name="ServerName" value="localhost"/>
+        <property name="PortNumber" value="3306"/>
+        <property name="DatabaseName" value="techmart_db"/>
+    </jdbc-connection-pool>
+
+    <jdbc-resource jndi-name="java:app/jdbc/techmartDS" pool-name="TechMartPool"/>
+    <jdbc-resource jndi-name="jdbc/TechMartDS" pool-name="TechMartPool"/>
+
+    <mail-resource jndi-name="mail/TechMartMailSession"
+                   host="smtp.gmail.com"
+                   user="admin@techmart.com"
+                   from="admin@techmart.com"
+                   transport-protocol="smtp"
+                   store-protocol="imap"
+                   enabled="true">
+        <property name="mail.smtp.auth" value="true"/>
+        <property name="mail.smtp.starttls.enable" value="true"/>
+        <property name="mail.smtp.port" value="587"/>
+        <property name="mail.smtp.host" value="smtp.gmail.com"/>
+    </mail-resource>
+
+    <!-- JMS Queue Definition -->
+    <admin-object-resource jndi-name="jms/orderQueue"
+                           res-type="jakarta.jms.Queue"
+                           res-adapter="jmsra">
+        <property name="Name" value="orderQueue"/>
+    </admin-object-resource>
+
+    <!-- JMS Topic Definition -->
+    <admin-object-resource jndi-name="jms/techMartTopic"
+                           res-type="jakarta.jms.Topic"
+                           res-adapter="jmsra">
+        <property name="Name" value="techMartTopic"/>
+    </admin-object-resource>
+
+    <!-- JMS Connection Factory Pool & Resource -->
+    <connector-connection-pool name="jms/orderConnectionFactoryPool"
+                               resource-adapter-name="jmsra"
+                               connection-definition-name="jakarta.jms.ConnectionFactory"/>
+
+    <connector-resource jndi-name="jms/orderConnectionFactory"
+                        pool-name="jms/orderConnectionFactoryPool"/>
+</resources>
